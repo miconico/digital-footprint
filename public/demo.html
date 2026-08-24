@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype Demo View</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #030808; font-family: system-ui, sans-serif; color: white; }
+    body { display: grid; grid-template-rows: 42px 1fr; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; background: #111b1a; border-bottom: 1px solid rgba(255,255,255,.12);
+      font-size: 13px;
+    }
+    main { min-height: 0; display: grid; grid-template-columns: 1.55fr .85fr; }
+    iframe { width: 100%; height: 100%; border: 0; background: #071312; }
+    iframe + iframe { border-left: 2px solid rgba(255,255,255,.16); }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } iframe + iframe { border-left: 0; border-top: 2px solid rgba(255,255,255,.16); } }
+  </style>
+</head>
+<body>
+  <header><strong>Digital Footprint Prototype</strong><span>Main display ← → Tablet controller</span></header>
+  <main>
+    <iframe src="/display" title="Main display"></iframe>
+    <iframe src="/controller" title="Tablet controller"></iframe>
+  </main>
+</body>
+</html>

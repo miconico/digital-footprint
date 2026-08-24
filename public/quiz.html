@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Sustainability Quiz</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/quiz.css">
+</head>
+<body>
+  <main class="quiz-shell">
+    <header class="quiz-header">
+      <div>
+        <div id="quizEyebrow" class="eyebrow">Sustainability Challenge</div>
+        <h1 id="quizTitle">How green is your thinking?</h1>
+        <p id="quizSubtitle" class="quiz-subtitle"></p>
+      </div>
+      <div id="progressPill" class="progress-pill">Ready</div>
+    </header>
+
+    <section id="startPanel" class="quiz-panel welcome-panel">
+      <div class="hero-mark" aria-hidden="true">🌱</div>
+      <h2 id="welcomeTitle">Six quick sustainability questions</h2>
+      <p id="welcomeMessage">Score 5 or 6 to unlock a personalised oval design with your initials.</p>
+      <button id="startQuiz" class="quiz-button primary">Start the quiz</button>
+    </section>
+
+    <section id="questionPanel" class="quiz-panel hidden" aria-live="polite">
+      <div class="question-count" id="questionCount"></div>
+      <h2 id="questionText"></h2>
+      <div id="answers" class="answer-grid"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <button id="nextQuestion" class="quiz-button primary hidden">Next question</button>
+    </section>
+
+    <section id="resultPanel" class="quiz-panel result-panel hidden" aria-live="polite">
+      <div id="resultIcon" class="hero-mark" aria-hidden="true"></div>
+      <div class="eyebrow">Your result</div>
+      <h2 id="scoreHeading"></h2>
+      <p id="scoreMessage"></p>
+
+      <div id="winnerArea" class="winner-area hidden">
+        <h3 id="prizeTitle">SUSTAINABILITY CHAMPION</h3>
+        <label for="initials">Enter 2–3 initials for your oval</label>
+        <input id="initials" type="text" maxlength="3" inputmode="text" autocomplete="off" autocapitalize="characters" aria-describedby="initialsHint">
+        <small id="initialsHint">Letters only. Your initials stay on this device.</small>
+        <div id="ovalPreview" class="oval-preview" aria-label="Personalised oval preview">
+          <span class="leaf left">❧</span><strong id="previewInitials">GG</strong><span class="leaf right">❧</span>
+          <small>SUSTAINABILITY · 2026</small>
+        </div>
+        <button id="downloadDesign" class="quiz-button primary" disabled>Download laser design</button>
+      </div>
+
+      <button id="restartQuiz" class="quiz-button secondary">Try again</button>
+      <button id="returnButton" class="quiz-button secondary">Finish for next visitor</button>
+    </section>
+
+    <footer>Created with the people of Cloughjordan Ecovillage · Learn, connect, act</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digital Footprint Estimator</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/display.css">
+</head>
+<body>
+  <main class="display-shell">
+    <header class="display-header">
+      <div>
+        <div class="eyebrow">Festival Sustainability Lab</div>
+        <h1>Your digital life has a footprint.</h1>
+        <p>Use the touchscreen to change your habits and watch the impact rise.</p>
+      </div>
+      <div class="display-status">
+        <div id="connectionStatus" class="status-pill">
+          <span class="status-dot"></span><span class="status-text">Connecting</span>
+        </div>
+        <div id="modePill" class="mode-pill">Waiting for visitor</div>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <article class="metric streaming">
+        <div class="metric-title"><span>🎬</span><div><h2>Streaming</h2><p>hours per week</p></div></div>
+        <div class="bar-track"><div id="bar-streaming" class="bar-fill"><span>▶ ▶ ▶</span></div></div>
+        <div class="metric-value"><strong id="value-streaming">8</strong><span>hours/week</span></div>
+        <div class="metric-impact"><span id="impact-streaming">0.0</span> kg CO₂e/year</div>
+      </article>
+
+      <article class="metric ai">
+        <div class="metric-title"><span>✦</span><div><h2>AI Usage</h2><p>standard text prompts per week</p></div></div>
+        <div class="bar-track"><div id="bar-ai" class="bar-fill"><span>✦ ⌁ ✦</span></div></div>
+        <div class="metric-value"><strong id="value-ai">25</strong><span>requests/week</span></div>
+        <div class="metric-impact"><span id="impact-ai">0.0</span> kg CO₂e/year</div>
+      </article>
+
+      <article class="metric gaming">
+        <div class="metric-title"><span>🎮</span><div><h2>Gaming</h2><p>hours per week</p></div></div>
+        <div class="bar-track"><div id="bar-gaming" class="bar-fill"><span>◆ ◆ ◆</span></div></div>
+        <div class="metric-value"><strong id="value-gaming">5</strong><span>hours/week</span></div>
+        <div class="metric-impact"><span id="impact-gaming">0.0</span> kg CO₂e/year</div>
+      </article>
+
+      <article class="metric storage">
+        <div class="metric-title"><span>☁️</span><div><h2>Cloud Storage</h2><p>data stored online</p></div></div>
+        <div class="bar-track"><div id="bar-storage" class="bar-fill"><span>☁ ☁ ☁</span></div></div>
+        <div class="metric-value"><strong id="value-storage">100</strong><span>GB stored</span></div>
+        <div class="metric-impact"><span id="impact-storage">0.0</span> kg CO₂e/year</div>
+      </article>
+    </section>
+
+    <footer class="display-footer">
+      <div><span>Live estimate</span><strong id="liveTotal">0.0 kg CO₂e/year</strong></div>
+      <p>Estimate of these four activities · results vary by device, provider and electricity mix</p>
+    </footer>
+
+    <section id="idleOverlay" class="overlay">
+      <div class="idle-card">
+        <div class="globe">🌍</div>
+        <div class="eyebrow">Ready for the next festival goer</div>
+        <h2>How heavy is your digital life?</h2>
+        <p>Use the touchscreen to explore your digital footprint or take a sustainability quiz.</p>
+        <div class="touch-hint">☝️ Touchscreen controls this display live</div>
+      </div>
+    </section>
+
+    <section id="resultOverlay" class="overlay result-overlay hidden">
+      <div class="result-card">
+        <div class="eyebrow">Estimated annual impact of these four activities</div>
+        <div class="result-grid">
+          <div>
+            <div id="resultNumber" class="result-number">0.0</div>
+            <div class="result-unit">kg CO₂e per year</div>
+          </div>
+          <div class="profile-box">
+            <span>Your festival profile</span>
+            <strong id="resultProfile">Digital Seedling</strong>
+            <p id="resultMessage"></p>
+          </div>
+        </div>
+        <div id="resultBreakdown" class="result-breakdown"></div>
+        <div class="tip-box"><span>Best place to start</span><strong id="resultTip"></strong></div>
+        <p class="fine-print">Educational estimate, not a personal carbon audit. Assumptions: IEA 2019 streaming average; Google 2025 median Gemini text prompt; Sony 2019 gaming average; operational cloud-storage estimate. Actual emissions vary by device, provider, location and usage.</p>
+      </div>
+      <div id="confettiLayer" class="confetti-layer"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/display.js"></script>
+</body>
+</html>

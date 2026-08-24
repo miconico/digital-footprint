@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Digital Footprint Touch Controller</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/controller.css">
+</head>
+<body>
+  <main class="controller-shell">
+    <header class="controller-header">
+      <div>
+        <div class="eyebrow">Touchscreen control desk</div>
+        <h1>Build your digital week</h1>
+      </div>
+      <div id="connectionStatus" class="status-pill">
+        <span class="status-dot"></span><span class="status-text">Connecting</span>
+      </div>
+    </header>
+
+    <section id="introPanel" class="intro-panel">
+      <div class="intro-icon">☝️</div>
+      <h2>Ready to discover your footprint?</h2>
+      <p>Explore your digital footprint, or jump straight into a six-question quiz.</p>
+      <div class="start-actions">
+        <button id="startButton" class="primary giant">Explore my digital footprint</button>
+        <div class="choice-divider"><span>or take a quiz</span></div>
+        <div class="start-quiz-grid">
+          <button class="secondary quiz-launch" data-quiz="ai">AI</button>
+          <button class="secondary quiz-launch" data-quiz="sustainability">Sustainability</button>
+          <button class="secondary quiz-launch" data-quiz="solar">Solar</button>
+          <button class="secondary quiz-launch" data-quiz="makerspace">Makerspace</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="controlsPanel" class="controls-panel hidden">
+      <div class="control-grid">
+        <article class="control-card streaming" data-key="streaming">
+          <div class="control-title"><span>🎬</span><div><h2>Streaming</h2><p>hours each week</p></div></div>
+          <div class="knob-row">
+            <button class="step-button minus" data-control="streaming" data-direction="-1">−</button>
+            <div class="knob" data-control="streaming" role="slider" tabindex="0">
+              <div class="knob-marker"></div>
+              <div class="knob-centre"><strong id="controller-value-streaming">8</strong><span>hours</span></div>
+            </div>
+            <button class="step-button plus" data-control="streaming" data-direction="1">+</button>
+          </div>
+        </article>
+
+        <article class="control-card ai" data-key="ai">
+          <div class="control-title"><span>✦</span><div><h2>AI Usage</h2><p>standard text prompts each week</p></div></div>
+          <div class="knob-row">
+            <button class="step-button minus" data-control="ai" data-direction="-1">−</button>
+            <div class="knob" data-control="ai" role="slider" tabindex="0">
+              <div class="knob-marker"></div>
+              <div class="knob-centre"><strong id="controller-value-ai">25</strong><span>requests</span></div>
+            </div>
+            <button class="step-button plus" data-control="ai" data-direction="1">+</button>
+          </div>
+        </article>
+
+        <article class="control-card gaming" data-key="gaming">
+          <div class="control-title"><span>🎮</span><div><h2>Gaming</h2><p>hours each week</p></div></div>
+          <div class="knob-row">
+            <button class="step-button minus" data-control="gaming" data-direction="-1">−</button>
+            <div class="knob" data-control="gaming" role="slider" tabindex="0">
+              <div class="knob-marker"></div>
+              <div class="knob-centre"><strong id="controller-value-gaming">5</strong><span>hours</span></div>
+            </div>
+            <button class="step-button plus" data-control="gaming" data-direction="1">+</button>
+          </div>
+        </article>
+
+        <article class="control-card storage" data-key="storage">
+          <div class="control-title"><span>☁️</span><div><h2>Cloud Storage</h2><p>data stored online</p></div></div>
+          <div class="knob-row">
+            <button class="step-button minus" data-control="storage" data-direction="-1">−</button>
+            <div class="knob" data-control="storage" role="slider" tabindex="0">
+              <div class="knob-marker"></div>
+              <div class="knob-centre"><strong id="controller-value-storage">100</strong><span>GB</span></div>
+            </div>
+            <button class="step-button plus" data-control="storage" data-direction="1">+</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="controller-actions">
+        <button id="resetButton" class="secondary">Reset</button>
+        <button id="calculateButton" class="primary">Calculate my impact</button>
+      </div>
+      <p class="look-up">Values appear instantly on the main display.</p>
+    </section>
+
+    <section id="resultPanel" class="tablet-result hidden">
+      <div class="result-icon">👀</div>
+      <h2>Look at the big screen!</h2>
+      <p>Your digital footprint and festival profile are being revealed.</p>
+      <div class="result-actions">
+        <button class="primary quiz-launch" data-quiz="ai">Take the AI quiz</button>
+        <button class="primary quiz-launch" data-quiz="sustainability">Take the sustainability quiz</button>
+        <button class="primary quiz-launch" data-quiz="solar">Take the solar quiz</button>
+        <button class="primary quiz-launch" data-quiz="makerspace">Take the makerspace quiz</button>
+        <button id="againButton" class="primary">Try another combination</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/controller.js"></script>
+</body>
+</html>
